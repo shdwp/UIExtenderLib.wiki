@@ -18,7 +18,7 @@ Currently there are two base classes for extensions:
 
 #### PrefabExtensions insert
 Using `PrefabExtensionInsertPatch` as a base class for your extensions which will load, parse and insert an XML element from a file in `GUI/PrefabExtensions` folder at specified position and at specified node. You need to override `Prefab` and `Position` getters to provide file name of the extension and position in among the children to insert it to.
-Following example will apply to `SandBox/GUI/Prefab/Map/MapBar.xml` and insert contents of `Module/GUI/PrefabExtensions/ExampleButton.xml` into bottom-left navigation bar:
+Following example will apply to `SandBox/GUI/Prefab/Map/MapBar.xml` and insert contents of `Module/GUI/PrefabExtensions/ExampleButton.xml` into bottom-left navigation bar (XML XPath is specified by second argument):
 ```cs
     [PrefabExtension("MapBar", "descendant::ListPanel[@Sprite='mapbar_left_canvas']/Children")]
     public class ExamplePrefabExtension: PrefabExtensionInsertPatch
