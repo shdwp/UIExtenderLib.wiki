@@ -13,7 +13,7 @@ In order to patch one of game prefab `.xml` files you need to create new class a
 ```
 
 Currently there are two base classes for extensions:
-* `PrefabExtensionInsertPatch` - inserts prefab from `PrefabExtensions` folder
+* `PrefabExtensionInsertPatch` - inserts prefab extension from `PrefabExtensions` folder
 * `CustomPatch<T>` - gives you full control over specified `XmlNode` to manually patch
 
 #### PrefabExtensions insert
@@ -24,7 +24,7 @@ Following example will apply to `SandBox/GUI/Prefab/Map/MapBar.xml` and insert c
     public class ExamplePrefabExtension: PrefabExtensionInsertPatch
     {
         public override int Position => 1;
-        public override string Prefab => "ExampleButton";
+        public override string Name=> "ExampleButton";
     }
 ```
 
