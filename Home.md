@@ -12,7 +12,7 @@ In order to patch one of game prefab `.xml` files you need to create new class a
     }
 ```
 
-Currently there are two base classes for extensions:
+Currently there are following classes for prefab extensions:
 * `PrefabExtensionInsertPatch` - inserts prefab extension from `PrefabExtensions` folder as a child of XPath specified node and at specified position
 * `PrefabExtensionInsertAsSiblingPatch` - inserts prefab extension as a sibling to node specified by XPath (either after or before judging by `Type` field)
 * `PrefabExtensionReplacePatch` - replaces node specified by XPath with element from prefab extension
