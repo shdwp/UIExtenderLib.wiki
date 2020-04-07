@@ -1,8 +1,7 @@
-
 ## Setting up development
 Set up Bannerlord mod project as [usual](https://docs.bannerlordmodding.com/_tutorials/basic-csharp-mod), then add `UIExtenderLib.dll` as a reference. Install `UIExtenderLibModule` to your Bannerlord installation and don't forget to update command line arguments (if you're using a debugger which is recommended) to include `UIExtenderLibModule`.
 
-## Prefab patching
+## Prefab XML patching
 Prefab patching is done by editing target `.xml` file on the fly applying patches one by one. This approach was selected in order to support loading extensions from `.xml`s (just like the game originally does) and to give finer control over the process.
 
 In order to patch one of game prefab `.xml` files you need to create new class and decorate it with one of the `IPrefabPatch` descendants:
@@ -28,6 +27,8 @@ Following example will apply to `SandBox/GUI/Prefab/Map/MapBar.xml` and insert c
         public override string Prefab => "Example button";
     }
 ```
+
+All loaded modules are scanned for 
 
 #### Custom patches
 Using `CustomPatch<T>` you can patch the tree yourself. Generic argument `T` should either be an `XmlDocument` (if you want to operate on whole document) or `XmlNode` (if you want single node specified by _xpath_). During patching library will call your `void Patch(T obj)` so you can operate on the tree.
