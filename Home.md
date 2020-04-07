@@ -24,11 +24,11 @@ Following example will apply to `SandBox/GUI/Prefab/Map/MapBar.xml` and insert c
     public class ExamplePrefabExtension: PrefabExtensionInsertPatch
     {
         public override int Position => 1;
-        public override string Prefab => "Example button";
+        public override string Prefab => "ExampleButton";
     }
 ```
 
-All loaded modules are scanned for 
+All loaded modules are scanned for for files in `GUI/PrefabExtensions` folder recursively (similar to what game does for `GUI/Prefabs`), so when you specify name like `ExampleButton` it could be located in any mod's `GUI/PrefabExtensions`. Nested folders are supported as well, but only name of the file will be taken into account to figure out its name.
 
 #### Custom patches
 Using `CustomPatch<T>` you can patch the tree yourself. Generic argument `T` should either be an `XmlDocument` (if you want to operate on whole document) or `XmlNode` (if you want single node specified by _xpath_). During patching library will call your `void Patch(T obj)` so you can operate on the tree.
