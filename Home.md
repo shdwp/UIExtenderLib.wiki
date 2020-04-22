@@ -41,7 +41,7 @@ At the time of force-reloading `WidgetPrefab/LoadFrom` method has already been p
 
 Currently I haven't found a way to alter the very initial parsing of the prefabs, since it happens even before any user modules are loaded into the memory. I'm discouraged to modify game files, therefore the only way is to ask `WidgetFactory` to reload affected movies after hooks has been set up.
 
-You may refer to [UML diagrams here](https://github.com/shdwp/UIExtenderLib/UIExtenderLib/docs/Runtime) in order to get a better grasp on it.
+You may refer to [UML diagrams here](https://github.com/shdwp/UIExtenderLib/tree/master/docs/Runtime) in order to get a better grasp on it.
 
 ## ViewModel patching
 In order to populate _prefabs_ Gaunlet uses descendants of `ViewModel` class. Since you will be expanding existing _prefabs_ by adding elements you also need to expand respective _view models_ to actually populate new elements with data. This is done by using _View Model Mixins_: classes inheriting from `BaseViewModelMixin` and decorated with `ViewModelMixin` attribute:
@@ -95,7 +95,7 @@ Then component will patch constructor callsites (where original models were crea
 
 Additionally, since view models doesn't have reliably called _refresh method_ this functionality is manually patched in as well.
 
-You may refer to [UML diagrams here](https://github.com/shdwp/UIExtenderLib/UIExtenderLib/docs/Runtime) in order to get a better grasp on it.
+You may refer to [UML diagrams here](https://github.com/shdwp/UIExtenderLib/tree/master/docs/Runtime) in order to get a better grasp on it.
 
 ## Wrapping it up
 After your extensions has been set up you need to call `UIExtender.Register` in order to actually register it. This is normally done on submodule load:
@@ -122,7 +122,7 @@ Note that you also have to call `Verify()` on later stages:
 ```
 
 ## Interface diagrams
-You can refer to interface class diagrams [here](https://github.com/shdwp/UIExtenderLib/UIExtenderLib/docs/Interface).
+You can refer to interface class diagrams [here](https://github.com/shdwp/UIExtenderLib/tree/master/docs/Interface).
 
 ## Example mods
 * [CampMod](https://github.com/shdwp/BannerlordCampMod) - mod that adds player camps
