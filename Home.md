@@ -1,5 +1,5 @@
 ## Setting up development
-Set up Bannerlord mod project as [usual](https://docs.bannerlordmodding.com/_tutorials/basic-csharp-mod), then add `UIExtenderLib.dll` as a reference.
+Set up Bannerlord mod project as [usual](https://docs.bannerlordmodding.com/_tutorials/basic-csharp-mod), then add `UIExtenderLib` as a dependency from [NuGet](https://www.nuget.org/packages/UIExtenderLib).
 
 ## Prefab XML patching
 Prefab patching is done by editing target `.xml` file on the fly applying patches one by one. This approach was selected in order to support loading extensions from `.xml`s (just like the game originally does) and to give finer control over the process.
